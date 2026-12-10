@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ali Haider Rawal — Digital Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --shell-bg: #faf8f4;
+      --text-dark: #151922;
+      --text-muted: #64748b;
+      --gold-text: #a17415;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef4fc 0%, #f6f6f2 50%, #fbf2e1 100%);
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 390px) {
+      body { padding: 10px; }
+    }
+
+    /* Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 400px;
+      background: var(--shell-bg);
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 28px 65px -15px rgba(15, 23, 42, 0.16),
+        0 6px 20px rgba(15, 23, 42, 0.05);
+      position: relative;
+      animation: appEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes appEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Subtle Top Glass Cap */
+    .top-cap {
+      height: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(248,246,241,0.85));
+    }
+
+    /* Champagne Gold to Cool Slate Gradient Banner with Light Effect */
+    .cover-banner {
+      height: 88px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(95deg, #edd8b3 0%, #e0d6c6 45%, #b5bac4 100%);
+    }
+
+    .cover-banner::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, transparent 60%);
+      animation: bannerLight 6.5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes bannerLight {
+      0%   { transform: translate(-25%, -8%); }
+      100% { transform: translate(25%, 8%); }
+    }
+
+    /* Main Content Container */
+    .app-body {
+      padding: 0 18px 20px;
+      position: relative;
+    }
+
+    /* Overlapping Profile Picture */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -54px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar-container {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #fff5d6 0%, #e6be6a 35%, #fff8e3 65%, #d4a64a 100%);
+      box-shadow:
+        0 10px 24px rgba(180, 130, 30, 0.25),
+        0 0 22px rgba(235, 195, 105, 0.4);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #faf8f4;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    /* Blue Verified Checkmark Badge */
+    .verified-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 4px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 2px 5px rgba(29, 155, 240, 0.35));
+    }
+
+    .verified-badge svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Profile Name */
+    .profile-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Golden Subtitle Text */
+    .profile-subtitle {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--gold-text);
+      background: linear-gradient(90deg, #98690c, #c5911e, #98690c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    /* Location Row */
+    .location-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.77rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .location-row svg {
+      width: 13px;
+      height: 13px;
+      stroke: #64748b;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Available Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e5f6ea;
+      color: #15803d;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.8; }
+    }
+
+    /* Add to Contacts Button */
+    .save-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #1b2232 0%, #101520 100%);
+      color: #ffffff;
+      border: 1.5px solid #cba045;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        0 8px 20px -4px rgba(15, 23, 42, 0.25),
+        0 0 14px rgba(203, 160, 69, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .save-contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 24px -4px rgba(15, 23, 42, 0.3),
+        0 0 18px rgba(203, 160, 69, 0.5);
+    }
+
+    .save-contact-btn:active {
+      transform: scale(0.96);
+    }
+
+    .save-contact-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: #eab851;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    .section-divider span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    /* 2x3 Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      border-radius: 18px;
+      padding: 11px 11px;
+      min-height: 108px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow:
+        0 6px 16px -6px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardFade 0.45s ease forwards;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .bento-card:nth-child(1) { animation-delay: 0.06s; }
+    .bento-card:nth-child(2) { animation-delay: 0.12s; }
+    .bento-card:nth-child(3) { animation-delay: 0.18s; }
+    .bento-card:nth-child(4) { animation-delay: 0.24s; }
+    .bento-card:nth-child(5) { animation-delay: 0.30s; }
+    .bento-card:nth-child(6) { animation-delay: 0.36s; }
+
+    @keyframes cardFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Light Spotlight + Periodic Shimmer */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(130px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.42), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: cardShine 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card:nth-child(2)::after { animation-delay: 0.7s; }
+    .bento-card:nth-child(3)::after { animation-delay: 1.4s; }
+    .bento-card:nth-child(4)::after { animation-delay: 2.1s; }
+    .bento-card:nth-child(5)::after { animation-delay: 2.8s; }
+    .bento-card:nth-child(6)::after { animation-delay: 3.5s; }
+
+    @keyframes cardShine {
+      0%, 78% { left: -140%; }
+      100%    { left: 150%; }
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .bento-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Exact Card Colors */
+    .card-cell {
+      background: linear-gradient(135deg, #f2f8ff 0%, #d2e7ff 100%);
+      border: 1px solid #b8d8fc;
+      color: #0f172a;
+    }
+
+    .card-whatsapp {
+      background: linear-gradient(135deg, #edfcf2 0%, #c1f0d1 100%);
+      border: 1px solid #9de2b6;
+      color: #0f172a;
+    }
+
+    .card-tiktok {
+      background: linear-gradient(135deg, #0d2329 0%, #101219 55%, #3d1224 100%);
+      border: 1px solid #2a2f3d;
+      color: #ffffff;
+    }
+
+    .card-facebook {
+      background: linear-gradient(135deg, #69a2ff 0%, #467ef0 100%);
+      border: 1px solid #598ff6;
+      color: #ffffff;
+    }
+
+    .card-instagram {
+      background: linear-gradient(135deg, #fde8f3 0%, #fbd0e5 45%, #fde8c6 100%);
+      border: 1px solid #f4c0d5;
+      color: #0f172a;
+    }
+
+    .card-youtube {
+      background: linear-gradient(135deg, #f99a9a 0%, #eb6060 55%, #d64545 100%);
+      border: 1px solid #e67272;
+      color: #ffffff;
+    }
+
+    /* Card Top Row */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .ico-cell      { background: #2c8ef8; }
+    .ico-whatsapp  { background: #25d366; }
+    .ico-tiktok    { background: #0c0d11; border: 1px solid rgba(255,255,255,0.14); }
+    .ico-facebook  { background: #1877f2; }
+    .ico-instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .ico-youtube   { background: #ffffff; }
+
+    /* Top-right Action Pills & Circles */
+    .pill-btn {
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: #ffffff;
+    }
+
+    .arrow-circle {
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .bento-card:hover .arrow-circle {
+      transform: translate(1px, -1px);
+    }
+
+    .arrow-light {
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      background: rgba(255, 255, 255, 0.45);
+      color: #334155;
+    }
+
+    .arrow-dark {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .arrow-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Card Bottom Text */
+    .card-info {
+      z-index: 2;
+      margin-top: 10px;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.72rem;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-dark { color: #475569; }
+    .sub-light { color: rgba(255, 255, 255, 0.85); }
+
+    /* Two Phone / WhatsApp Rows inside Card */
+    .num-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .num-value {
+      font-size: clamp(0.61rem, 2.7vw, 0.71rem);
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inline-copy-btn {
+      z-index: 3;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.8);
+      color: #1e293b;
+      font-size: 0.59rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .inline-copy-btn:hover {
+      background: #ffffff;
+    }
+
+    .inline-copy-btn:active {
+      transform: scale(0.93);
+    }
+
+    .inline-copy-btn svg {
+      width: 9px;
+      height: 9px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Tap Helper Line */
+    .tap-helper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.74rem;
+      color: #64748b;
+    }
+
+    .tap-helper svg {
+      width: 14px;
+      height: 14px;
+      stroke: #64748b;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: #f5f3ee;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .app-footer svg {
+      width: 12px;
+      height: 12px;
+      fill: #94a3b8;
+    }
+
+    /* Tap Ripple */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    /* Shared Pop-up Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--shell-bg);
+      border-radius: 26px;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      padding: 18px 18px 20px;
+      transform: scale(0.94) translateY(10px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-backdrop.open .popup-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .popup-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .popup-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .choice-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .choice-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .call-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2c8ef8, #1d6fe0);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(44, 142, 248, 0.3);
+      transition: transform 0.18s ease;
+    }
+
+    .call-icon-btn:active { transform: scale(0.92); }
+    .call-icon-btn svg { width: 18px; height: 18px; fill: #ffffff; }
+
+    .wa-chat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      transition: transform 0.18s ease;
+    }
+
+    .wa-chat-btn:active { transform: scale(0.94); }
+    .wa-chat-btn svg { width: 16px; height: 16px; fill: #ffffff; }
+
+    /* Contact Field Selector Modal */
+    .toggle-all-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .toggle-all-btn {
+      background: none;
+      border: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold-text);
+      cursor: pointer;
+    }
+
+    .fields-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+      margin-bottom: 14px;
+    }
+
+    .field-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .field-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #b48216;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .field-value {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sheet-confirm-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cba045;
+      background: linear-gradient(180deg, #1b2232 0%, #101520 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .sheet-confirm-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #101520;
+      color: #ffffff;
+      border: 1px solid #cba045;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 150;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+    <div class="top-cap"></div>
+    <div class="cover-banner"></div>
+
+    <div class="app-body">
+      <!-- Profile Header -->
+      <header class="profile-header">
+        <div class="avatar-container">
+          <div class="avatar-ring">
+            <!-- Replace src with your own photo path -->
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+              alt="Profile Photo"
+            />
+          </div>
+          <!-- Blue Verified Badge -->
+          <span class="verified-badge" title="Verified Profile">
+            <svg viewBox="0 0 24 24">
+              <path fill="#ffffff" d="M12 1.2l2.6 1.9 3.2-.3 1.4 2.9 3.1 1-.3 3.2 1.9 2.6-1.9 2.6.3 3.2-3.1 1-1.4 2.9-3.2-.3L12 22.8l-2.6-1.9-3.2.3-1.4-2.9-3.1-1 .3-3.2L.1 12 2 9.4l-.3-3.2 3.1-1 1.4-2.9 3.2.3z"/>
+              <path fill="#2589ff" d="M12 2.4l2.3 1.7 2.8-.3 1.2 2.6 2.8.9-.3 2.8 1.7 2.3-1.7 2.3.3 2.8-2.8.9-1.2 2.6-2.8-.3L12 21.6l-2.3-1.7-2.8.3-1.2-2.6-2.8-.9.3-2.8L1.5 12l1.7-2.3-.3-2.8 2.8-.9 1.2-2.6 2.8.3z"/>
+              <path fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2l2.3 2.3 4.8-5"/>
+            </svg>
+          </span>
+        </div>
+
+        <h1 class="profile-name">Ali Haider Rawal </h1>
+        <p class="profile-subtitle">Owner at Rantex Smart Drive</p>
+
+        <div class="location-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Gujranwala, Punjab, Pakistan</span>
+        </div>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Available</span>
+        </div>
+
+        <button type="button" class="save-contact-btn" id="saveContactBtn">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Add to Contacts
+        </button>
+      </header>
+
+      <div class="section-divider">
+        <span>Quick Connect &amp; Socials</span>
+      </div>
+
+      <!-- 2x3 Bento Grid -->
+      <section class="bento-grid">
+
+        <!-- 1. Cell Numbers (Two phone numbers, each with a Copy button; clicking card opens call pop-up) -->
+        <div class="bento-card card-cell" id="phoneCard" data-light role="button" tabindex="0">
+          <div class="card-top">
+            <div class="icon-box ico-cell">
+              <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </div>
+            <span class="arrow-circle arrow-light">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Cell Number</div>
+            <div class="num-stack">
+              <div class="num-row">
+                <span class="num-value">+92 300 1005622</span>
+                <button type="button" class="inline-copy-btn" data-copy="+92 300 1005622">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <div class="num-row">
+                <!-- Replace with your 2nd Phone Number -->
+                <span class="num-value">+92 300 0000000</span>
+                <button type="button" class="inline-copy-btn" data-copy="+92 300 0000000">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. WhatsApp (Two WhatsApp numbers; clicking "Chat Now" opens pop-up chooser) -->
+        <div class="bento-card card-whatsapp" id="waCard" data-light role="button" tabindex="0">
+          <div class="card-top">
+            <div class="icon-box ico-whatsapp">
+              <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.11c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+            </div>
+            <button type="button" class="pill-btn" id="chatNowBtn">Chat Now →</button>
+          </div>
+          <div class="card-info">
+            <div class="card-title">WhatsApp</div>
+            <div class="num-stack">
+              <div class="num-row">
+                <span class="num-value">+92 300 1005622</span>
+              </div>
+              <div class="num-row">
+                <!-- Replace with your 2nd WhatsApp Number -->
+                <span class="num-value">+92 300 0000000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TikTok -->
+        <a href="http://tiktok.com/@ahaider5622" target="_blank" rel="noopener noreferrer" class="bento-card card-tiktok" data-light>
+          <div class="card-top">
+            <div class="icon-box ico-tiktok">
+              <svg viewBox="0 0 24 24">
+                <path fill="#25f4ee" d="M18.6 6.2a4.6 4.6 0 01-3.5-4h-3.1v13a2.7 2.7 0 01-4.8 1.6 2.7 2.7 0 012.1-4.3c.3 0 .5 0 .8.1V9.4a5.8 5.8 0 00-.8-.1 5.9 5.9 0 00-5.9 5.9 5.9 5.9 0 0010.1 4.2c1.1-1.1 1.8-2.7 1.8-4.4V8.2a7.7 7.7 0 004.5 1.4V6.4c-.4 0-.8-.1-1.2-.2z" transform="translate(-0.7,-0.4)"/>
+                <path fill="#fe2c55" d="M18.6 6.2a4.6 4.6 0 01-3.5-4h-3.1v13a2.7 2.7 0 01-4.8 1.6 2.7 2.7 0 012.1-4.3c.3 0 .5 0 .8.1V9.4a5.8 5.8 0 00-.8-.1 5.9 5.9 0 00-5.9 5.9 5.9 5.9 0 0010.1 4.2c1.1-1.1 1.8-2.7 1.8-4.4V8.2a7.7 7.7 0 004.5 1.4V6.4c-.4 0-.8-.1-1.2-.2z" transform="translate(0.7,0.4)"/>
+                <path fill="#ffffff" d="M18.6 6.2a4.6 4.6 0 01-3.5-4h-3.1v13a2.7 2.7 0 01-4.8 1.6 2.7 2.7 0 012.1-4.3c.3 0 .5 0 .8.1V9.4a5.8 5.8 0 00-.8-.1 5.9 5.9 0 00-5.9 5.9 5.9 5.9 0 0010.1 4.2c1.1-1.1 1.8-2.7 1.8-4.4V8.2a7.7 7.7 0 004.5 1.4V6.4c-.4 0-.8-.1-1.2-.2z"/>
+              </svg>
+            </div>
+            <span class="arrow-circle arrow-dark">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">@ahaider5622</div>
+            <div class="card-sub sub-light">Short Videos</div>
+          </div>
+        </a>
+
+        <!-- 4. Facebook -->
+        <a href="https://www.facebook.com/share/1HTQcTN24z/" target="_blank" rel="noopener noreferrer" class="bento-card card-facebook" data-light>
+          <div class="card-top">
+            <div class="icon-box ico-facebook">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="#ffffff"/>
+                <path fill="#1877f2" d="M15.4 12.8l.4-2.6h-2.5V8.5c0-.7.3-1.4 1.5-1.4h1.1V4.9s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.5v2H8.4v2.6h2.2V22a9.9 9.9 0 002.7 0v-9.2h2.1z"/>
+              </svg>
+            </div>
+            <span class="arrow-circle arrow-dark">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">fb.com/yourusername</div>
+            <div class="card-sub sub-light">Connect Directly</div>
+          </div>
+        </a>
+
+        <!-- 5. Instagram -->
+        <a href="https://www.instagram.com/alihaider13.09?utm_source=qr&knvt=MXkwNTBtZWE2M3Qwcw==" target="_blank" rel="noopener noreferrer" class="bento-card card-instagram" data-light>
+          <div class="card-top">
+            <div class="icon-box ico-instagram">
+              <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+            </div>
+            <span class="arrow-circle arrow-light">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">@yourusername</div>
+            <div class="card-sub sub-dark">Photos &amp; Reels</div>
+          </div>
+        </a>
+
+        <!-- 6. YouTube -->
+        <a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener noreferrer" class="bento-card card-youtube" data-light>
+          <div class="card-top">
+            <div class="icon-box ico-youtube">
+              <svg viewBox="0 0 24 24">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#ff0000"/>
+                <polygon points="10,9 15.5,12 10,15" fill="#ffffff"/>
+              </svg>
+            </div>
+            <span class="arrow-circle arrow-dark">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Your Channel</div>
+            <div class="card-sub sub-light">Videos &amp; Vlogs</div>
+          </div>
+        </a>
+
+      </section>
+
+      <div class="tap-helper">
+        <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.7l-3.4-4.2a2 2 0 0 1 2.9-2.7L7 14"/></svg>
+        <span>Tap any card to connect instantly</span>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Powered by BioLink Studio • © 2026</span>
+    </footer>
+  </main>
+
+  <!-- Pop-up 1: Choose Phone Number to Call -->
+  <div class="modal-backdrop" id="phoneModal" aria-hidden="true">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h2 class="popup-title">Call Phone Number</h2>
+        <button type="button" class="popup-close" data-close-modal="phoneModal" aria-label="Close">✕</button>
+      </div>
+      <p class="popup-desc">Tap the call icon next to your chosen number:</p>
+
+      <div class="choice-list">
+        <div class="choice-row">
+          <span class="choice-num">+92 300 1005622</span>
+          <div class="choice-actions">
+            <a href="tel:+923001005622" class="call-icon-btn" aria-label="Call +92 300 1005622">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="choice-row">
+          <!-- Replace with your 2nd Phone Number -->
+          <span class="choice-num">+92 300 0000000</span>
+          <div class="choice-actions">
+            <a href="tel:+923000000000" class="call-icon-btn" aria-label="Call +92 300 0000000">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up 2: Choose WhatsApp Number to Chat -->
+  <div class="modal-backdrop" id="waModal" aria-hidden="true">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h2 class="popup-title">Chat on WhatsApp</h2>
+        <button type="button" class="popup-close" data-close-modal="waModal" aria-label="Close">✕</button>
+      </div>
+      <p class="popup-desc">Choose which WhatsApp number you want to message:</p>
+
+      <div class="choice-list">
+        <div class="choice-row">
+          <span class="choice-num">+92 300 1005622</span>
+          <a href="https://wa.me/923001005622" target="_blank" rel="noopener noreferrer" class="wa-chat-btn">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.11c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+            Chat
+          </a>
+        </div>
+
+        <div class="choice-row">
+          <!-- Replace with your 2nd WhatsApp Number -->
+          <span class="choice-num">+92 300 0000000</span>
+          <a href="https://wa.me/923000000000" target="_blank" rel="noopener noreferrer" class="wa-chat-btn">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.11c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+            Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up 3: Select Contact Details & Transfer to Phone Contacts -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h2 class="popup-title">Save to Phone Contacts</h2>
+        <button type="button" class="popup-close" data-close-modal="contactModal" aria-label="Close">✕</button>
+      </div>
+      <p class="popup-desc">Select the details you wish to transfer and save to your phone's Contacts app:</p>
+
+      <div class="toggle-all-row">
+        <button type="button" class="toggle-all-btn" id="toggleAllBtn">Deselect All</button>
+      </div>
+
+      <div class="fields-list" id="fieldsList">
+        <label class="field-item">
+          <input type="checkbox" checked data-field="identity" />
+          <div class="field-meta">
+            <div class="field-label">Name, Business &amp; Location</div>
+            <div class="field-value">Ali Haider Rawal • Owner at Rantex Smart Drive</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="phone1" />
+          <div class="field-meta">
+            <div class="field-label">Phone</div>
+            <div class="field-value">+92 300 1005622</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="phone2" />
+          <div class="field-meta">
+            <div class="field-label">Phone</div>
+            <div class="field-value">+92 300 0000000</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="wa1" />
+          <div class="field-meta">
+            <div class="field-label">WhatsApp</div>
+            <div class="field-value">+92 300 1005622</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="wa2" />
+          <div class="field-meta">
+            <div class="field-label">WhatsApp</div>
+            <div class="field-value">+92 300 0000000</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="tiktok" />
+          <div class="field-meta">
+            <div class="field-label">TikTok</div>
+            <div class="field-value">http://tiktok.com/@ahaider5622</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="facebook" />
+          <div class="field-meta">
+            <div class="field-label">Facebook</div>
+            <div class="field-value">https://www.facebook.com/share/1HTQcTN24z/</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="instagram" />
+          <div class="field-meta">
+            <div class="field-label">Instagram</div>
+            <div class="field-value">https://www.instagram.com/alihaider13.09?...</div>
+          </div>
+        </label>
+
+        <label class="field-item">
+          <input type="checkbox" checked data-field="youtube" />
+          <div class="field-meta">
+            <div class="field-label">YouTube</div>
+            <div class="field-value">https://www.youtube.com/@yourchannel</div>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" class="sheet-confirm-btn" id="confirmSaveBtn">
+        Save to Phone Contacts
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Notification</div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Contact Details Configuration (Update 2nd numbers & YouTube URL here too)
+    const CONTACT_DATA = {
+      firstName: 'Ali Haider',
+      lastName: 'Rawal',
+      fullName: 'Ali Haider Rawal',
+      org: 'Rantex Smart Drive',
+      title: 'Owner at Rantex Smart Drive',
+      city: 'Gujranwala',
+      region: 'Punjab',
+      country: 'Pakistan',
+      phone1: '+923001005622',
+      phone2: '+923000000000',
+      wa1: '+923001005622',
+      wa2: '+923000000000',
+      tiktok: 'http://tiktok.com/@ahaider5622',
+      facebook: 'https://www.facebook.com/share/1HTQcTN24z/',
+      instagram: 'https://www.instagram.com/alihaider13.09?utm_source=qr&knvt=MXkwNTBtZWE2M3Qwcw==',
+      youtube: 'https://www.youtube.com/@yourchannel'
+    };
+
+    // Modal Open / Close Helpers
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    // Light Spotlight + Tap Ripple Effect
+    document.querySelectorAll('[data-light]').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.inline-copy-btn')) return;
+        const rect = this.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 550);
+      });
+    });
+
+    // Individual Copy Buttons next to each Phone Number
+    document.querySelectorAll('.inline-copy-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const num = btn.dataset.copy;
+        navigator.clipboard.writeText(num).then(() => {
+          showToast(`Copied: ${num}`);
+        });
+      });
+    });
+
+    // Phone Card Click -> Open Call Pop-up
+    document.getElementById('phoneCard').addEventListener('click', e => {
+      if (e.target.closest('.inline-copy-btn')) return;
+      openModal('phoneModal');
+    });
+
+    // WhatsApp Card & "Chat Now" Click -> Open WhatsApp Pop-up
+    document.getElementById('waCard').addEventListener('click', () => {
+      openModal('waModal');
+    });
+    document.getElementById('chatNowBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      openModal('waModal');
+    });
+
+    // Add to Contacts Button & Field Selection
+    const checkboxes = document.querySelectorAll('#fieldsList input[type="checkbox"]');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+    document.getElementById('saveContactBtn').addEventListener('click', () => {
+      openModal('contactModal');
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+      checkboxes.forEach(cb => { cb.checked = !allChecked; });
+      toggleAllBtn.textContent = allChecked ? 'Select All' : 'Deselect All';
+    });
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const allChecked = Array.from(checkboxes).every(item => item.checked);
+        toggleAllBtn.textContent = allChecked ? 'Deselect All' : 'Select All';
+      });
+    });
+
+    // Transfer Selected Details to Phone's Contacts App (.vcf)
+    document.getElementById('confirmSaveBtn').addEventListener('click', () => {
+      const selected = new Set(
+        Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.dataset.field)
+      );
+
+      if (selected.size === 0) {
+        showToast('Please select at least one item');
+        return;
+      }
+
+      const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+      let itemIndex = 1;
+
+      if (selected.has('identity')) {
+        lines.push(`N:${CONTACT_DATA.lastName};${CONTACT_DATA.firstName};;;`);
+        lines.push(`FN:${CONTACT_DATA.fullName}`);
+        lines.push(`ORG:${CONTACT_DATA.org}`);
+        lines.push(`TITLE:${CONTACT_DATA.title}`);
+        lines.push(`ADR;TYPE=WORK:;;${CONTACT_DATA.city};${CONTACT_DATA.region};;${CONTACT_DATA.country}`);
+      } else {
+        lines.push(`FN:${CONTACT_DATA.fullName}`);
+      }
+
+      if (selected.has('phone1')) lines.push(`TEL;TYPE=CELL,VOICE:${CONTACT_DATA.phone1}`);
+      if (selected.has('phone2')) lines.push(`TEL;TYPE=WORK,VOICE:${CONTACT_DATA.phone2}`);
+
+      if (selected.has('wa1')) {
+        lines.push(`item${itemIndex}.TEL:${CONTACT_DATA.wa1}`);
+        lines.push(`item${itemIndex}.X-ABLabel:WhatsApp`);
+        itemIndex++;
+      }
+      if (selected.has('wa2')) {
+        lines.push(`item${itemIndex}.TEL:${CONTACT_DATA.wa2}`);
+        lines.push(`item${itemIndex}.X-ABLabel:WhatsApp`);
+        itemIndex++;
+      }
+      if (selected.has('tiktok')) {
+        lines.push(`item${itemIndex}.URL:${CONTACT_DATA.tiktok}`);
+        lines.push(`item${itemIndex}.X-ABLabel:TikTok`);
+        itemIndex++;
+      }
+      if (selected.has('facebook')) {
+        lines.push(`item${itemIndex}.URL:${CONTACT_DATA.facebook}`);
+        lines.push(`item${itemIndex}.X-ABLabel:Facebook`);
+        itemIndex++;
+      }
+      if (selected.has('instagram')) {
+        lines.push(`item${itemIndex}.URL:${CONTACT_DATA.instagram}`);
+        lines.push(`item${itemIndex}.X-ABLabel:Instagram`);
+        itemIndex++;
+      }
+      if (selected.has('youtube')) {
+        lines.push(`item${itemIndex}.URL:${CONTACT_DATA.youtube}`);
+        lines.push(`item${itemIndex}.X-ABLabel:YouTube`);
+        itemIndex++;
+      }
+
+      lines.push('END:VCARD');
+      const vcardContent = lines.join('\r\n');
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS) {
+        window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcardContent);
+      } else {
+        const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Ali_Haider_Rawal.vcf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      closeModal('contactModal');
+      showToast('Transferring to Contacts app...');
+    });
+  </script>
+
+</body>
+</html>
